@@ -76,13 +76,13 @@ create_cov_excel:
   covLimits: "10 20 30"
 
 deepmosaic_draw:
-  container: "library://sanglee8888/deepmosaic/deepmosaic:sha256.28b3dd3b3ab1daa63b53d627c3fba3e6b4da38447ccdb9c7abc073718ff9453e"
+  container: "{{CONTAINER_DIR}}/sanglee8888__deepmosaic__deepmosaic_sha256-28b3dd3b3ab1.sif"
 
 deepmosaic_predict:
-  container: "library://sanglee8888/deepmosaic/deepmosaic:sha256.28b3dd3b3ab1daa63b53d627c3fba3e6b4da38447ccdb9c7abc073718ff9453e"
+  container: "{{CONTAINER_DIR}}/sanglee8888__deepmosaic__deepmosaic_sha256-28b3dd3b3ab1.sif"
 
 deepsomatic_t_only:
-  container: "docker://google/deepsomatic:1.8.0"
+  container: "{{CONTAINER_DIR}}/google__deepsomatic_1.8.0.sif"
   extra: "--use_default_pon_filtering=true make_examples_extra_args='vsc_min_fraction_snps=0.029,vsc_min_fraction_indels=0.05' " #--use_default_pon_filtering=true or --pon_filtering="pon.vcf" --process_somatic=true or ""
   model: "WGS_TUMOR_ONLY"
 
@@ -128,17 +128,17 @@ mosaicforecast_input:
   bcftools_filter: "--exclude 'FILTER!=\"PASS\" || FORMAT/DP<8'"
 
 mosaicforecast_phasing:
-  container: "docker://yanmei/mosaicforecast_hg38:0.0.1"
+  container: "{{CONTAINER_DIR}}/yanmei__mosaicforecast_hg38_0.0.1.sif"
   f_format: "bam" # cram/bam
   umap: "/usr/local/bin/k24.umap.wg.bw"
 
 mosaicforecast_readlevel:
-  container: "docker://yanmei/mosaicforecast_hg38:0.0.1"
+  container: "{{CONTAINER_DIR}}/yanmei__mosaicforecast_hg38_0.0.1.sif"
   f_format: "bam" # cram/bam
   umap: "/usr/local/bin/k24.umap.wg.bw"
 
 mosaicforecast_genotype_prediction:
-  container: "docker://yanmei/mosaicforecast_hg38:0.0.1"
+  container: "{{CONTAINER_DIR}}/yanmei__mosaicforecast_hg38_0.0.1.sif"
   model_trained_SNP: "{{ref_mosaicforecast_model_snp}}" # 200xRFmodel_addRMSK_Refine.rds or deletions_250x.RF.rds(phase) or insertions_250x.RF.rds(phase)
   model_trained_INS: "{{ref_mosaicforecast_model_ins}}" # 200xRFmodel_addRMSK_Refine.rds or deletions_250x.RF.rds(phase) or insertions_250x.RF.rds(phase)
   model_trained_DEL: "{{ref_mosaicforecast_model_del}}" # 200xRFmodel_addRMSK_Refine.rds or deletions_250x.RF.rds(phase) or insertions_250x.RF.rds(phase)
