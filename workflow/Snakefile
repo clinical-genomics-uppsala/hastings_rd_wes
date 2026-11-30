@@ -64,9 +64,6 @@ use rule vep from annotation as annotation_vep_trio with:
         vcf="snv_indels/glnexus/{sample}_{type}.decomposed.vcf.gz",
     output:
         vcf=temp("snv_indels/glnexus/{sample}_{type}.vep_annotated.vcf"),
-    params:
-        extra=config.get("vep_trio", {}).get("extra", "--pick"),
-        mode=config.get("vep_trio", {}).get("mode", "--offline --cache"),
     log:
         "snv_indels/glnexus/{sample}_{type}.vep_annotated.vcf.log",
     benchmark:
@@ -76,6 +73,9 @@ use rule vep from annotation as annotation_vep_trio with:
         )
     container:
         config.get("vep_trio", {}).get("container", config["default_container"])
+    params:
+        extra=config.get("vep_trio", {}).get("extra", "--pick"),
+        mode=config.get("vep_trio", {}).get("mode", "--offline --cache"),
 
 
 module cnv_sv:
@@ -115,12 +115,6 @@ use rule svdb_merge from cnv_sv as cnv_sv_svdb_merge with:
         scramble="cnv_sv/scramble_vcf/{sample}_{type}.softfiltered.vcf.gz",
     output:
         vcf=temp("cnv_sv/svdb_merge/{sample}_{type}.merged.vcf"),
-    params:
-        extra=config.get("svdb_merge", {}).get("extra", ""),
-        overlap=config.get("svdb_merge", {}).get("overlap", 0.6),
-        bnd_distance=config.get("svdb_merge", {}).get("bnd_distance", 10000),
-        priority=config.get("svdb_merge", {}).get("priority", ""),
-        vcfs=lambda wildcards, input: get_vcfs_for_svdb_merge(wildcards, input),
     log:
         "cnv_sv/svdb_merge/{sample}_{type}.merged.vcf.log",
     benchmark:
@@ -128,6 +122,12 @@ use rule svdb_merge from cnv_sv as cnv_sv_svdb_merge with:
             "cnv_sv/svdb_merge/{sample}_{type}.merged.benchmark.tsv",
             config.get("svdb_merge", {}).get("benchmark_repeats", 1),
         )
+    params:
+        extra=config.get("svdb_merge", {}).get("extra", ""),
+        overlap=config.get("svdb_merge", {}).get("overlap", 0.6),
+        bnd_distance=config.get("svdb_merge", {}).get("bnd_distance", 10000),
+        priority=config.get("svdb_merge", {}).get("priority", ""),
+        vcfs=lambda wildcards, input: get_vcfs_for_svdb_merge(wildcards, input),
 
 
 module compression:
@@ -168,13 +168,13 @@ use rule bcftools_view from filtering as filtering_bcftools_view with:
         vcf=temp("snv_indels/bcftools_view/{sample}_{type}.vcf"),
     log:
         "snv_indels/bcftools_view/{sample}_{type}.vcf.log",
-    params:
-        extra=config.get("bcftools_view_deepvariant", {}).get("extra", ""),
     benchmark:
         repeat(
             "snv_indels/bcftools_view/{sample}_{type}.vcf.benchmark.tsv",
             config.get("bcftools_view", {}).get("benchmark_repeats", 1),
         )
+    params:
+        extra=config.get("bcftools_view_deepvariant", {}).get("extra", ""),
 
 
 use rule bcftools_view from filtering as filtering_bcftools_view_deepsomatic with:
@@ -185,13 +185,13 @@ use rule bcftools_view from filtering as filtering_bcftools_view_deepsomatic wit
         vcf=temp("snv_indels/bcftools_view/{sample}_{type}.ds.vcf.gz"),
     log:
         "snv_indels/bcftools_view/{sample}_{type}.ds.vcf.log",
-    params:
-        extra=config.get("bcftools_view_deepsomatic", {}).get("extra", ""),
     benchmark:
         repeat(
             "snv_indels/bcftools_view/{sample}_{type}.ds.benchmark.tsv",
             config.get("bcftools_view", {}).get("benchmark_repeats", 1),
         )
+    params:
+        extra=config.get("bcftools_view_deepsomatic", {}).get("extra", ""),
 
 
 use rule bcftools_filter_exclude_region from filtering as filtering_bcftools_hardfilter_exomedepth with:
@@ -199,9 +199,6 @@ use rule bcftools_filter_exclude_region from filtering as filtering_bcftools_har
         vcf="cnv_sv/exomedepth_call/{sample}_{type}.vcf",
     output:
         vcf="cnv_sv/exomedepth_call/{sample}_{type}.filtered.vcf.gz",
-    params:
-        filter=lambda wildcards: "-e {}".format(config["bcftools_hardfilter_exomedepth"]["exclude"]),
-        extra=config.get("bcftools_hardfilter_exomedepth", {}).get("extra", ""),
     log:
         "cnv_sv/exomedepth_call/{sample}_{type}.hardfiltered.vcf.log",
     benchmark:
@@ -209,6 +206,9 @@ use rule bcftools_filter_exclude_region from filtering as filtering_bcftools_har
             "cnv_sv/exomedepth_call/{sample}_{type}.hardfiltered.vcf.benchmark.tsv",
             config.get("bcftools_hardfilter_exomedepth", {}).get("benchmark_repeats", 1),
         )
+    params:
+        filter=lambda wildcards: "-e {}".format(config["bcftools_hardfilter_exomedepth"]["exclude"]),
+        extra=config.get("bcftools_hardfilter_exomedepth", {}).get("extra", ""),
 
 
 use rule bcftools_view from filtering as filtering_bcftools_view_passonly with:
@@ -219,13 +219,13 @@ use rule bcftools_view from filtering as filtering_bcftools_view_passonly with:
         vcf=temp("snv_indels/bcftools_view/{sample}_{type}.pass.vcf"),
     log:
         "snv_indels/bcftools_view/{sample}_{type}.pass.vcf.log",
-    params:
-        extra=config.get("bcftools_view_passonly", {}).get("extra", ""),
     benchmark:
         repeat(
             "snv_indels/bcftools_view/{sample}_{type}.pass.benchmark.tsv",
             config.get("bcftools_view", {}).get("benchmark_repeats", 1),
         )
+    params:
+        extra=config.get("bcftools_view_passonly", {}).get("extra", ""),
 
 
 use rule bcftools_filter_exclude_region from filtering as filtering_bcftools_softfilter_melt with:
@@ -233,9 +233,6 @@ use rule bcftools_filter_exclude_region from filtering as filtering_bcftools_sof
         vcf="cnv_sv/melt/{sample}_{type}.vcf.gz",
     output:
         vcf="cnv_sv/melt/{sample}_{type}.softfiltered.vcf.gz",
-    params:
-        filter=lambda wildcards: "-e {}".format(config["bcftools_softfilter_melt"]["exclude"]),
-        extra=config.get("bcftools_softfilter_melt", {}).get("extra", ""),
     log:
         "cnv_sv/melt/{sample}_{type}.softfiltered.vcf.gz.log",
     benchmark:
@@ -243,6 +240,9 @@ use rule bcftools_filter_exclude_region from filtering as filtering_bcftools_sof
             "cnv_sv/melt/{sample}_{type}.softfiltered.vcf.gz.benchmark.tsv",
             config.get("bcftools_softfilter_melt", {}).get("benchmark_repeats", 1),
         )
+    params:
+        filter=lambda wildcards: "-e {}".format(config["bcftools_softfilter_melt"]["exclude"]),
+        extra=config.get("bcftools_softfilter_melt", {}).get("extra", ""),
 
 
 use rule bcftools_filter_exclude_region from filtering as filtering_bcftools_softfilter_scramble with:
@@ -250,9 +250,6 @@ use rule bcftools_filter_exclude_region from filtering as filtering_bcftools_sof
         vcf="cnv_sv/scramble_vcf/{sample}_{type}.sorted.vcf.gz",
     output:
         vcf="cnv_sv/scramble_vcf/{sample}_{type}.softfiltered.vcf.gz",
-    params:
-        filter=lambda wildcards: "-e {}".format(config["bcftools_softfilter_scramble"]["exclude"]),
-        extra=config.get("bcftools_softfilter_scramble", {}).get("extra", ""),
     log:
         "cnv_sv/scramble_vcf/{sample}_{type}.softfiltered.vcf.gz.log",
     benchmark:
@@ -260,6 +257,9 @@ use rule bcftools_filter_exclude_region from filtering as filtering_bcftools_sof
             "cnv_sv/scramble_vcf/{sample}_{type}.softfiltered.vcf.gz.benchmark.tsv",
             config.get("bcftools_softfilter_scramble", {}).get("benchmark_repeats", 1),
         )
+    params:
+        filter=lambda wildcards: "-e {}".format(config["bcftools_softfilter_scramble"]["exclude"]),
+        extra=config.get("bcftools_softfilter_scramble", {}).get("extra", ""),
 
 
 use rule bcftools_view from filtering as filtering_bcftools_view_svdb with:
@@ -267,8 +267,6 @@ use rule bcftools_view from filtering as filtering_bcftools_view_svdb with:
         vcf="cnv_sv/svdb_merge/{sample}_{type}.merged.vcf.gz",
     output:
         vcf="cnv_sv/svdb_merge/{sample}_{type}.merged.filtered.vcf.gz",
-    params:
-        extra=config.get("bcftools_view_svdb", {}).get("extra", ""),
     log:
         "cnv_sv/svdb_merge/{sample}_{type}.merged.filtered.vcf.log",
     benchmark:
@@ -276,6 +274,8 @@ use rule bcftools_view from filtering as filtering_bcftools_view_svdb with:
             "cnv_sv/svdb_merge/{sample}_{type}.merged.filtered.vcf.benchmark.tsv",
             config.get("bcftools_view_svdb", {}).get("benchmark_repeats", 1),
         )
+    params:
+        extra=config.get("bcftools_view_svdb", {}).get("extra", ""),
 
 
 module parabricks:
@@ -346,8 +346,6 @@ use rule mosdepth_bed from qc as qc_mosdepth_bed_design with:
         pairbase_csi=temp("qc/mosdepth_bed_design/{sample}_{type}.per-base.bed.gz.csi"),
         region=temp("qc/mosdepth_bed_design/{sample}_{type}.mosdepth.region.dist.txt"),
         summary=temp("qc/mosdepth_bed_design/{sample}_{type}.mosdepth.summary.txt"),
-    params:
-        extra=config.get("mosdepth_bed_design", {}).get("extra", ""),
     log:
         "qc/mosdepth_bed_design/{sample}_{type}.mosdepth.summary.txt.log",
     benchmark:
@@ -355,6 +353,8 @@ use rule mosdepth_bed from qc as qc_mosdepth_bed_design with:
             "qc/mosdepth_bed_design/{sample}_{type}.mosdepth.summary.txt.benchmark.tsv",
             config.get("mosdepth_bed_design", {}).get("benchmark_repeats", 1),
         )
+    params:
+        extra=config.get("mosdepth_bed_design", {}).get("extra", ""),
 
 
 use rule mosdepth_bed from qc as qc_mosdepth_bed_coverage with:
@@ -577,10 +577,6 @@ use rule glnexus from snv_indels as snv_indels_glnexus_peddy with:
     output:
         bcf=temp("snv_indels/glnexus_peddy/all.bcf"),
         dir=temp(directory("snv_indels/glnexus_peddy/GLnexus_peddy.DB")),
-    params:
-        extra=config.get("glnexus_peddy", {}).get("extra", ""),
-        glnexus_config=config.get("glnexus_peddy", {}).get("configfile", ""),
-        in_gvcf=lambda wildcards, input: get_glnexus_input(wildcards, input),
     log:
         "snv_indels/glnexus_peddy/all.bcf.log",
     benchmark:
@@ -590,6 +586,10 @@ use rule glnexus from snv_indels as snv_indels_glnexus_peddy with:
         )
     container:
         config.get("glnexus_peddy", {}).get("container", config["default_container"])
+    params:
+        extra=config.get("glnexus_peddy", {}).get("extra", ""),
+        glnexus_config=config.get("glnexus_peddy", {}).get("configfile", ""),
+        in_gvcf=lambda wildcards, input: get_glnexus_input(wildcards, input),
 
 
 use rule glnexus from snv_indels as snv_indels_glnexus_trio with:
@@ -598,10 +598,6 @@ use rule glnexus from snv_indels as snv_indels_glnexus_trio with:
     output:
         bcf=temp("snv_indels/glnexus/{sample}_{type}.bcf"),
         dir=temp(directory("snv_indels/glnexus/{sample}_{type}/GLnexus.DB")),
-    params:
-        extra=config.get("glnexus_trio", {}).get("extra", ""),
-        glnexus_config=config.get("glnexus_trio", {}).get("configfile", ""),
-        in_gvcf=lambda wildcards, input: get_glnexus_input(wildcards, input),
     log:
         "snv_indels/glnexus/{sample}_{type}.bcf.log",
     benchmark:
@@ -611,6 +607,10 @@ use rule glnexus from snv_indels as snv_indels_glnexus_trio with:
         )
     container:
         config.get("glnexus_trio", {}).get("container", config["default_container"])
+    params:
+        extra=config.get("glnexus_trio", {}).get("extra", ""),
+        glnexus_config=config.get("glnexus_trio", {}).get("configfile", ""),
+        in_gvcf=lambda wildcards, input: get_glnexus_input(wildcards, input),
 
 
 use rule vt_decompose from snv_indels as snv_indels_vt_decompose with:

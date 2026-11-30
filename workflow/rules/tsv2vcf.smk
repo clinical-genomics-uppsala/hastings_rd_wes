@@ -10,14 +10,14 @@ rule tsv2vcf:
         ref=config["reference"]["fasta"],
     output:
         vcf="cnv_sv/exomedepth_call/{sample}_{type}.vcf",
-    params:
-        extra=config.get("tsv2vcf", {}).get("extra", ""),
     log:
         "cnv_sv/exomedepth_call/{sample}_{type}.vcf.gz.log",
     benchmark:
         repeat(
             "cnv_sv/exomedepth_call/{sample}_{type}.vcf.gz.benchmark.tsv", config.get("tsv2vcf", {}).get("benchmark_repeats", 1)
         )
+    container:
+        config.get("tsv2vcf", {}).get("container", config["default_container"])
     threads: config.get("tsv2vcf", {}).get("threads", config["default_resources"]["threads"])
     resources:
         mem_mb=config.get("tsv2vcf", {}).get("mem_mb", config["default_resources"]["mem_mb"]),
@@ -25,8 +25,8 @@ rule tsv2vcf:
         partition=config.get("tsv2vcf", {}).get("partition", config["default_resources"]["partition"]),
         threads=config.get("tsv2vcf", {}).get("threads", config["default_resources"]["threads"]),
         time=config.get("tsv2vcf", {}).get("time", config["default_resources"]["time"]),
-    container:
-        config.get("tsv2vcf", {}).get("container", config["default_container"])
+    params:
+        extra=config.get("tsv2vcf", {}).get("extra", ""),
     message:
         "{rule}: convert {input.tsv} to VCF"
     script:
