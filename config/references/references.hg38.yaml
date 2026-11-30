@@ -70,14 +70,14 @@
       url: file:/projects/wp3/Software/MELTv2.2.2/mei_list.txt
     melt_zips:
       compressed_checksum: 5d477deff0fb9ce0a60882af5e8e6339
-      path: Software/MELTv2.2.2/me_refs/Hg38
+      path: Software/MELTv2.2.2/me_refs
       type: folder
       content_checksum:
-        LINE1_MELT.zip: d53f11c7e8e0805c8e44b42309855909
-        SVA_MELT.zip: 159093e9fecc796f11382fb29340d011
-        ALU_MELT.zip: 8e2bf5db30c7053c640ba8aaa4ded716
-        HERVK_MELT.zip: 8672106ec4205e5787217204e7186038
-      url: /projects/wp3/Software/MELTv2.2.2/me_refs/Hg38.tar.gz
+        Hg38/LINE1_MELT.zip: d53f11c7e8e0805c8e44b42309855909
+        Hg38/SVA_MELT.zip: 159093e9fecc796f11382fb29340d011
+        Hg38/ALU_MELT.zip: 8e2bf5db30c7053c640ba8aaa4ded716
+        Hg38/HERVK_MELT.zip: 8672106ec4205e5787217204e7186038
+      url: file:/projects/wp3/Software/MELTv2.2.2/me_refs/Hg38.tar.gz
 
   annovar:
     annovar_2025Feb18:
@@ -94,7 +94,7 @@
         humandb/hg38_gnomad41_genome.txt: 9b140e4a94c875bad1e3f97d8298cd59
         humandb/hg38_gnomad41_genome.txt.idx: d4cc6fec5c78d8e85c80cf1ccc43a584
         humandb/hg38_refGene.txt: 77af23e0a7f318fca6ecf517d4296e05
-        humandb/hg39_refGeneMrna.fa: d41d8cd98f00b204e9800998ecf8427e
+        humandb/hg38_refGeneMrna.fa: d41d8cd98f00b204e9800998ecf8427e
       url: file:/beegfs-storage/data/ref_data/wp3/annovar/annovar.tar.gz
 
   mosaicforecast_genotype_prediction:
