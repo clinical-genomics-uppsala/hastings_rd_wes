@@ -17,6 +17,8 @@ rule mosdepth_bedtools:
             "qc/mosdepth_bedtools/mosdepth_bedtools_{sample}_{type}.benchmark.tsv",
             config.get("mosdepth_bedtools", {}).get("benchmark_repeats", 1),
         )
+    container:
+        config.get("mosdepth_bedtools", {}).get("container", config["default_container"])
     threads: config.get("mosdepth_bedtools", {}).get("threads", config["default_resources"]["threads"])
     resources:
         mem_mb=config.get("mosdepth_bedtools", {}).get("mem_mb", config["default_resources"]["mem_mb"]),
@@ -24,8 +26,6 @@ rule mosdepth_bedtools:
         partition=config.get("mosdepth_bedtools", {}).get("partition", config["default_resources"]["partition"]),
         threads=config.get("mosdepth_bedtools", {}).get("threads", config["default_resources"]["threads"]),
         time=config.get("mosdepth_bedtools", {}).get("time", config["default_resources"]["time"]),
-    container:
-        config.get("mosdepth_bedtools", {}).get("container", config["default_container"])
     message:
         "{rule}: Run bedtools to intersect mosdepth with bed of the exons of genes"
     shell:
@@ -50,6 +50,8 @@ rule create_cov_excel:
             "qc/create_cov_excel/create_cov_excel_{sample}_{type}.benchmark.tsv",
             config.get("create_cov_excel", {}).get("benchmark_repeats", 1),
         )
+    container:
+        config.get("create_cov_excel", {}).get("container", config["default_container"])
     threads: config.get("create_cov_excel", {}).get("threads", config["default_resources"]["threads"])
     resources:
         mem_mb=config.get("create_cov_excel", {}).get("mem_mb", config["default_resources"]["mem_mb"]),
@@ -57,8 +59,6 @@ rule create_cov_excel:
         partition=config.get("create_cov_excel", {}).get("partition", config["default_resources"]["partition"]),
         threads=config.get("create_cov_excel", {}).get("threads", config["default_resources"]["threads"]),
         time=config.get("create_cov_excel", {}).get("time", config["default_resources"]["time"]),
-    container:
-        config.get("create_cov_excel", {}).get("container", config["default_container"])
     message:
         "{rule}: Get coverage analysis per gene into excel, with tab for each panel and one for all genes in bed"
     script:

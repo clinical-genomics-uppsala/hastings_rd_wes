@@ -39,6 +39,11 @@
             path: hastings/Twist_Comprehensive_Exome_Covered_Targets_hg38_20bp_pad.bed
             type: file
             url: file:/beegfs-storage/projects/wp3/Reference_files/Manifest/Clinical_research_exome/TWIST/Twist_Comprehensive_Exome_Covered_Targets_hg38_20bp_pad.bed
+          exomedepth_bed:
+            checksum: 77a996dea75867d84aae036a3e856166
+            path: hastings/Twist_Comprehensive_Exome_Covered_Targets_hg38_with_names.bed
+            type: file
+            url: file:/beegfs-storage/data/ref_data/wp3/exomedepth_hg38/Twist_Comprehensive_Exome_Covered_Targets_hg38_with_names.bed
     gene_panels:
       checksum: a0933c6d5f5a84a3dfb8fed9ff953f60
       path: hastings/genepanels.list

@@ -17,14 +17,14 @@ rule vcf_addRef:
             "vcf_final/{sample}_{type}.vcf.benchmark.tsv",
             config.get("vcf_addRef", {}).get("benchmark_repeats", 1),
         )
+    container:
+        config.get("vcf_addRef", {}).get("container", config["default_container"])
     resources:
         mem_mb=config.get("vcf_addRef", {}).get("mem_mb", config["default_resources"]["mem_mb"]),
         mem_per_cpu=config.get("vcf_addRef", {}).get("mem_per_cpu", config["default_resources"]["mem_per_cpu"]),
         partition=config.get("vcf_addRef", {}).get("partition", config["default_resources"]["partition"]),
         threads=config.get("vcf_addRef", {}).get("threads", config["default_resources"]["threads"]),
         time=config.get("vcf_addRef", {}).get("time", config["default_resources"]["time"]),
-    container:
-        config.get("vcf_addRef", {}).get("container", config["default_container"])
     message:
         "{rule}: Add reference to the header of the deepvariant vcf: {input.vcf}"
     script:

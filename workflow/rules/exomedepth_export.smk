@@ -10,8 +10,6 @@ rule exomedepth_export:
     output:
         aed=temp("cnv_sv/exomedepth_call/{sample}_{type}.aed"),
         nexus_sv=temp("cnv_sv/exomedepth_call/{sample}_{type}_SV.txt"),
-    params:
-        extra=config.get("exomedepth_export", {}).get("extra", ""),
     log:
         "cnv_sv/exomedepth_call/{sample}_{type}_SV.txt.log",
     benchmark:
@@ -19,6 +17,8 @@ rule exomedepth_export:
             "cnv_sv/exomedepth_call/{sample}_{type}_SV.txt.benchmark.tsv",
             config.get("exomedepth_export", {}).get("benchmark_repeats", 1),
         )
+    container:
+        config.get("exomedepth_export", {}).get("container", config["default_container"])
     threads: config.get("exomedepth_export", {}).get("threads", config["default_resources"]["threads"])
     resources:
         mem_mb=config.get("exomedepth_export", {}).get("mem_mb", config["default_resources"]["mem_mb"]),
@@ -26,8 +26,8 @@ rule exomedepth_export:
         partition=config.get("exomedepth_export", {}).get("partition", config["default_resources"]["partition"]),
         threads=config.get("exomedepth_export", {}).get("threads", config["default_resources"]["threads"]),
         time=config.get("exomedepth_export", {}).get("time", config["default_resources"]["time"]),
-    container:
-        config.get("exomedepth_export", {}).get("container", config["default_container"])
+    params:
+        extra=config.get("exomedepth_export", {}).get("extra", ""),
     message:
         "{rule}: Export exomedepth CNV results from {input.exon} "
     script:
