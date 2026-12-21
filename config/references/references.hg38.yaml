@@ -68,6 +68,11 @@
       path: hastings/melt/mei_list.txt
       type: file
       url: file:/projects/wp3/Software/MELTv2.2.2/mei_list.txt
+    mei_miarka:
+      checksum: e6c7dffd5a32830c33c839f4af184f7d
+      path : hastings/melt/mei_list_miarka.txt
+      type: file
+      url: file:/projects/wp3/Software/MELTv2.2.2/mei_list_miarka.txt
     melt_zips:
       compressed_checksum: 5d477deff0fb9ce0a60882af5e8e6339
       path: Software/MELTv2.2.2/me_refs
@@ -100,16 +105,23 @@
   mosaicforecast_genotype_prediction:
     model_trainedSNP:
       checksum: a71a3ce2a76ccb4374a96c126c21bcaa
-      path: hasting/150xRFmodel_addRMSK_Refine.rds
+      path: hastings/150xRFmodel_addRMSK_Refine.rds
       type: file
       url: file:/data/ref_data/wp3/mosaicforecast/150xRFmodel_addRMSK_Refine.rds
     model_trainedINS:
       checksum: f9414c3df89d030fabdfa891c493997e
-      path: hasting/insertions_250x.RF.rds
+      path: hastings/insertions_250x.RF.rds
       type: file
       url: file:/data/ref_data/wp3/mosaicforecast/insertions_250x.RF.rds
     model_trainedDEL:
       checksum: aedaa0b0ba9f7cdb596d030c40fe0048
-      path: hasting/deletions_250x.RF.rds
+      path: hastings/deletions_250x.RF.rds
       type: file
       url: file:/data/ref_data/wp3/mosaicforecast/deletions_250x.RF.rds
+
+  deepmosaic:
+    efficientnet_b4:
+      checksum: 8c363a3d0fa1cd8c48c37337ca413b62
+      path: hastings/deepmosaic/torch/hub/checkpoints/efficientnet-b4-6ed6700e.pth
+      type: file
+      url: https://github.com/lukemelas/EfficientNet-PyTorch/releases/download/1.0/efficientnet-b4-6ed6700e.pth
